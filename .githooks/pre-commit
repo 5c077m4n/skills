@@ -14,12 +14,12 @@ if [ "${#changed_py[@]}" -gt 0 ]; then
 	for skill in "${!skill_dirs[@]}"; do
 		[ -f "$skill/pyproject.toml" ] || continue
 		echo "==> ruff check ($skill)"
-		(cd "$skill" && uvx ruff check "${changed_py[@]/$skill\//}")
+		(cd "$skill" && uv sync --quiet && uv run ruff check "${changed_py[@]/$skill\//}")
 
 		echo "==> ruff format --check ($skill)"
-		(cd "$skill" && uvx ruff format --check "${changed_py[@]/$skill\//}")
+		(cd "$skill" && uv run ruff format --check "${changed_py[@]/$skill\//}")
 
 		echo "==> ty check ($skill)"
-		(cd "$skill" && uv sync --quiet && uvx ty check --project . .)
+		(cd "$skill" && uv run ty check --project . .)
 	done
 fi
