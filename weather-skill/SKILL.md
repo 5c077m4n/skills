@@ -43,7 +43,6 @@ uv run --project "$SKILL_DIR" "$SKILL_DIR/scripts/fetch_weather.py" \
   --lat 32.0263 --lon 34.8881 --days 7 --label "New York"
 ```
 
-- `uv` may not be on PATH; on this host call it by absolute path instead: `/var/lib/hermes/home/tools/uv-*/uv` (glob for the version that exists). Plain `uv` fails with command-not-found and wastes a call.
 - Look up the latitude and longitude for the requested location first (or use
   known coordinates for common places).
 - `--label` is optional and replaces the raw lat/lon heading in the report.
@@ -56,9 +55,7 @@ uv run --project "$SKILL_DIR" "$SKILL_DIR/scripts/fetch_weather.py" \
 
 - If `uv run` fails on the project's own venv (e.g. interpreter symlink points
   into an unreadable path like /root), deleting the broken `.venv` is the fix:
-  the next `uv run` rebuilds it as the hermes user. (Repaired this way once,
-  2026-12; plain `uv run --project` works now.)
-
+  the next `uv run` rebuilds it as the hermes user.
 - Run `date` first and sanity-check the returned day labels against what the
   user calls "today" — in long-lived sessions days pass between turns, and the
   forecast window slides with the server date, so a fetch served on a stale
