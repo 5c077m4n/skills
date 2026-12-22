@@ -35,8 +35,11 @@ The skill decides how many days to fetch based on the user's question:
 
 ## Procedure
 
+Run the script with uv (deps are declared in `pyproject.toml`, first run syncs
+the venv):
+
 ```bash
-"$SKILL_DIR/.venv/bin/python" "$SKILL_DIR/scripts/fetch_weather.py" \
+uv run --project "$SKILL_DIR" "$SKILL_DIR/scripts/fetch_weather.py" \
   --lat 32.0263 --lon 34.8881 --days 7 --label "New York"
 ```
 
@@ -50,9 +53,9 @@ The skill decides how many days to fetch based on the user's question:
 
 ## Pitfalls
 
-- If the skill's `.venv` is broken (e.g. interpreter symlink points into an
-  unreadable path like /root), delete it and rebuild from `pyproject.toml`
-  deps, then invoke `.venv/bin/python` directly.
+- If `uv run` fails on the project's own venv (e.g. interpreter symlink points
+  into an unreadable path like /root), deleting the broken `.venv` is the fix:
+  the next `uv run` rebuilds it as the hermes user.
 - Run `date` first and sanity-check the returned day labels against what the
   user calls "today" — in long-lived sessions days pass between turns, and the
   forecast window slides with the server date, so a fetch served on a stale
@@ -64,6 +67,9 @@ The skill decides how many days to fetch based on the user's question:
   Kiryat Ono; a raw abbreviation fails coordinate lookup, so map it to the full
   name first.
 - open-meteo supports up to 16 forecast days on the free tier.
+- If `uv run --project` fails with permission errors on the skill's `.venv`,
+  delete `.venv` and rerun — uv rebuilds it fresh; do not work around with
+  isolated/cached runs.
 - Repo code style (user-enforced): declare global constants with `Final`, and
   put output-formatting logic in an instance method on the data class rather
   than a free function — build per-day lines via a `stringify()`-style method.
