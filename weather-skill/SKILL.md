@@ -70,6 +70,9 @@ uv run --project "$SKILL_DIR" "$SKILL_DIR/scripts/fetch_weather.py" \
   Kiryat Ono; a raw abbreviation fails coordinate lookup, so map it to the full
   name first.
 - open-meteo supports up to 16 forecast days on the free tier.
+- If `uv run --project` fails with permission errors on the skill's `.venv`,
+  delete `.venv` and rerun — uv rebuilds it fresh; do not work around with
+  isolated/cached runs.
 - Repo code style (user-enforced): declare global constants with `Final`, and
   put output-formatting logic in an instance method on the data class rather
   than a free function — build per-day lines via a `stringify()`-style method.
