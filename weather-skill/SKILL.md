@@ -35,6 +35,9 @@ The skill decides how many days to fetch based on the user's question:
 
 ## Procedure
 
+Run `date` first so you know today's actual date — forecast lines are dated by
+the script from system time, and a stale assumed date makes the report mislead.
+
 Run the script with uv (deps are declared in `pyproject.toml`, first run syncs
 the venv):
 
